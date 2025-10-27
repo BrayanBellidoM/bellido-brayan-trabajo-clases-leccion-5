@@ -1,70 +1,98 @@
-# Getting Started with Create React App
+bellido-brayan-trabajo-clases-leccion-5
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación creada con React para la Lección 5.
+Esta app permite ingresar números, validarlos, mostrarlos y mantener un historial en tabla con bordes rojos.
 
-## Available Scripts
 
-In the project directory, you can run:
+Funcionalidad:
 
-### `npm start`
+Muestra el nombre completo (Bellido Brayan).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Permite ingresar un número en un input.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Al hacer clic en el botón:
 
-### `npm test`
+Valida que el valor ingresado sea un número.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Si es número:
 
-### `npm run build`
+Borra el contenido del input.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Muestra debajo el último número ingresado.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Añade el valor a una tabla con historial.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+La tabla tiene encabezado y bordes rojos, actualizándose dinámicamente.
 
-### `npm run eject`
+Tecnologías utilizadas:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+React (v18+)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+JavaScript / JSX
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+CSS (para estilos de tabla y elementos)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Node.js y npm
 
-## Learn More
+Pasos que seguimos para crear la aplicación
+1️:Instalar Node.js y npm
+Descargamos Node.js desde https://nodejs.org
+Verificamos la instalación:
+node -v
+npm -v
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Crear la aplicación en React:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Abrimos la terminal y ejecutamos:
+npx create-react-app bellido-brayan-trabajo-clases-leccion-5
+cd bellido-brayan-trabajo-clases-leccion-5
 
-### Code Splitting
+app.js:
+import { useState } from "react";
+import "./App.css";
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+export default function App() {
+  const [valor, setValor] = useState("");
+  const [historial, setHistorial] = useState([]);
 
-### Analyzing the Bundle Size
+  const agregar = () => {
+    if (!isNaN(valor) && valor.trim() !== "") {
+      setHistorial([...historial, valor]);
+      setValor("");
+    } else alert("Ingrese un número válido");
+  };
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+  return (
+    <div className="container">
+      <h1>Bellido Brayan</h1>
+      <input value={valor} onChange={e => setValor(e.target.value)} placeholder="Número..." />
+      <button onClick={agregar}>Agregar</button>
+      {historial.length > 0 && (
+        <>
+          <p>Último número: {historial[historial.length - 1]}</p>
+          <table>
+            <thead><tr><th>#</th><th>Valor</th></tr></thead>
+            <tbody>{historial.map((n, i) => <tr key={i}><td>{i + 1}</td><td>{n}</td></tr>)}</tbody>
+          </table>
+        </>
+      )}
+    </div>
+  );
+}
 
-### Making a Progressive Web App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+app.css:
+.container { text-align:center; font-family:Arial; margin-top:50px; }
+input, button { margin:5px; padding:8px; border-radius:6px; }
+button { background:#007bff; color:white; border:none; cursor:pointer; }
+table { margin:20px auto; border-collapse:collapse; }
+th, td { border:2px solid red; padding:6px; }
+th { background:#ffe6e6; }
 
-### Advanced Configuration
+Ejecutar la aplicación:
+npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Se abrirá automáticamente en http://localhost:3000
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+link del repositorio:
+https://github.com/BrayanBellidoM/bellido-brayan-trabajo-clases-leccion-5
