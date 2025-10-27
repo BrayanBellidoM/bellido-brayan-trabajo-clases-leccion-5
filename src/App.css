@@ -1,0 +1,6 @@
+.container { text-align:center; font-family:Arial; margin-top:50px; }
+input, button { margin:5px; padding:8px; border-radius:6px; }
+button { background:#007bff; color:white; border:none; cursor:pointer; }
+table { margin:20px auto; border-collapse:collapse; }
+th, td { border:2px solid red; padding:6px; }
+th { background:#ffe6e6; }
